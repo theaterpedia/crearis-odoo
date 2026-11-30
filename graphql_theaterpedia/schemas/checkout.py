@@ -578,16 +578,16 @@ def _checkout_auto(env, website, checkout, parsed, partner):
             env, order, product, partner, parsed.get('city_filter'),
         )
 
-    # 2026-11-30 RE-ENABLED (HD, S1n): auto_delete drops the mail AND its chatter message
-    # after a successful send -> no cross-tenant chatter leak (why it was off since 03-15).
-    # Same guard as consulting.py :: _send_booking_emails. Revert = comment the block out.
+    # 2026-11-30 PAUSED AGAIN (HM): template 32's TEXT is stale - placeholder phone, a
+    # promised contract attachment that does not exist, a reminder that never comes, M18E.
+    # Fix the template first (seeded-record-dual-write), then uncomment; guard stays (S1n).
     # Template: agenda_dasei.mail_template_checkout_confirmation (noupdate seed)
-    try:
-        tpl = env.ref('agenda_dasei.mail_template_checkout_confirmation', raise_if_not_found=False)
-        if tpl:
-            tpl.sudo().send_mail(order.id, force_send=False, email_values={'auto_delete': True})
-    except Exception as e:
-        _logger.warning("Auto checkout email failed for order %s: %s", order.name, e)
+    # try:
+    #     tpl = env.ref('agenda_dasei.mail_template_checkout_confirmation', raise_if_not_found=False)
+    #     if tpl:
+    #         tpl.sudo().send_mail(order.id, force_send=False, email_values={'auto_delete': True})
+    # except Exception as e:
+    #     _logger.warning("Auto checkout email failed for order %s: %s", order.name, e)
 
     return CheckoutResult(
         success=True,
