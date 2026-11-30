@@ -52,12 +52,12 @@ _logger = logging.getLogger(__name__)
 
 def _get_client_ip():
     """Get the real client IP, considering reverse-proxy headers."""
+    real_ip = request.httprequest.headers.get('X-Real-IP')  # 2026-11-30: nginx sets it from
+    if real_ip:                                             # $remote_addr — not client-spoofable;
+        return real_ip.strip()                              # XFF's first entry is (client-supplied)
     forwarded_for = request.httprequest.headers.get('X-Forwarded-For')
     if forwarded_for:
         return forwarded_for.split(',')[0].strip()
-    real_ip = request.httprequest.headers.get('X-Real-IP')
-    if real_ip:
-        return real_ip.strip()
     return request.httprequest.remote_addr
 
 
@@ -457,6 +457,9 @@ class Checkout(graphene.Mutation):
             )
         
         tier = parsed['checkout_tier']
+        if parsed.get('default_code') and not env['product.template'].sudo().search_count(  # 2026-11-30: fail
+                [('default_code', '=ilike', parsed['default_code'])]):                      # before the partner
+            return CheckoutResult(success=False, error=_('Product not found: %s (from ref %s)') % (parsed['default_code'], parsed['original_ref']))
         _logger.info(
             "Checkout: ref=%s tier=%s from_website=%s parsed=%s",
             checkout.product_ref, tier, shortcode_config.get('from_website', False), parsed,

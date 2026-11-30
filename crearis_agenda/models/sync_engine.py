@@ -1700,9 +1700,9 @@ class AgendaSyncEngine(models.AbstractModel):
 
         for company in companies:
             # Skip if sync is already running (check lock)
-            if company.ms_agenda_sync_started:
-                _logger.info(f"Skipping {company.name} - sync in progress or locked")
-                continue
+            # 2026-11-30: no guard here — sync_all owns the lock incl. its SYNC_LOCK_TIMEOUT expiry;
+            # the old `if ms_agenda_sync_started: continue` never let that expiry run (6-month stall).
+            pass
             try:
                 self.sync_all(company)
             except Exception as e:

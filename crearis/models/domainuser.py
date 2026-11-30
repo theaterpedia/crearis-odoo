@@ -356,6 +356,9 @@ class DomainUser(models.Model):
     cid = fields.Char("Crearis ID", translate=False, compute=_compute_cid)
 
     def write(self, vals):
+        if len(self) > 1:  # 2026-11-30: the body below is singleton-only — dispatch per record
+            for rec in self: rec.write(dict(vals))
+            return True
         vals['version'] = self.version + 1
         old_role = self.role
         old_name = self.name

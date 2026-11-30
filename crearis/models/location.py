@@ -44,6 +44,9 @@ class ResPartner(models.Model):
                                     column2='category_id', string='Tags', default=_default_category, inverse='_write_category_id')
 
     def write(self, vals):
+        if len(self) > 1:  # 2026-11-30: the body below is singleton-only — dispatch per record
+            for rec in self: rec.write(dict(vals))
+            return True
         # Code before write: 'self' has the old values
         vals['version'] = self.version + 1
         old_title = self.title
