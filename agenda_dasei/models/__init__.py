@@ -16,3 +16,4 @@ from . import sync_registrations
 # from . import sync_product
 from . import sync_contacts_out
 from . import sync_protocol_dasei
+from . import website_dasei_look  # a website model; sync_protocol_dasei stays the last crearis.agenda.sync class

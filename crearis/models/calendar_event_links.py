@@ -44,3 +44,22 @@ class CalendarEventConsultingLinks(models.Model):
         if not self.consulting_token:
             return ''
         return '%s/consulting/cancel/%s' % (self._consulting_link_base(), self.consulting_token)
+
+
+class WebsiteConsultingLook(models.Model):
+    """The look of the standalone consultation page (controllers/consulting_page.py). Neutral here;
+    a tenant's module overrides _consulting_page_look() for its websites (DAS Ei: agenda_dasei)."""
+    _inherit = 'website'
+
+    def _consulting_page_look(self):
+        from markupsafe import escape
+        company = self.company_id.sudo()
+        return {
+            'logo': '', 'logo_alt': self.name or '', 'home': '',
+            'bg': '#f4f4f2', 'card': '#ffffff', 'text': '#222222', 'heading': '#222222', 'muted': '#888888',
+            'ok': '#27ae60', 'danger': '#e74c3c', 'warn': '#b9770e', 'btn_text': '#ffffff',
+            'accent': 'transparent', 'accent_warn': '#b9770e',
+            'font': '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif', 'font_css': '',
+            'radius': '10px',
+            'foot': escape(company.name or ''),
+        }

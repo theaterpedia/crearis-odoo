@@ -828,7 +828,7 @@ class BookConsultingSlot(graphene.Mutation):
                     bool(host_domainuser.teams_meeting_data) if host_domainuser else False)
         
         teams_data = host_domainuser.teams_meeting_data if host_domainuser else {}
-        _logger.info("BookConsultingSlot: teams_data type=%s, value=%s", type(teams_data).__name__, str(teams_data)[:100] if teams_data else 'empty')
+        _logger.info("BookConsultingSlot: teams_data type=%s, present=%s", type(teams_data).__name__, bool(teams_data))  # 2026-12-23: never log the data (passkey)
         # Handle case where teams_meeting_data is stored as JSON string (from widget="text")
         if isinstance(teams_data, str):
             try:
@@ -836,13 +836,13 @@ class BookConsultingSlot(graphene.Mutation):
                 # Replace literal newlines with escaped \n before parsing
                 teams_data_cleaned = teams_data.replace('\n', '\\n').replace('\r', '\\r').replace('\t', '\\t')
                 teams_data = json.loads(teams_data_cleaned)
-                _logger.info("BookConsultingSlot: parsed teams_data, videocall_url=%s", teams_data.get('videocall_url', 'not found')[:50] if teams_data else 'empty')
+                _logger.info("BookConsultingSlot: parsed teams_data, videocall_url present=%s", bool(teams_data and teams_data.get('videocall_url')))
             except (json.JSONDecodeError, TypeError) as e:
                 _logger.warning("BookConsultingSlot: JSON parse error: %s", e)
                 teams_data = {}
         if teams_data:
             teams_videocall_url = teams_data.get('videocall_url', '')
-            _logger.info("BookConsultingSlot: teams_videocall_url=%s", teams_videocall_url[:50] if teams_videocall_url else 'empty')
+            _logger.info("BookConsultingSlot: teams_videocall_url present=%s", bool(teams_videocall_url))
         
         if consultation:
             call_type = getattr(consultation, 'call_type', None)
