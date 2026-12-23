@@ -24,3 +24,4 @@ from . import config_template
 from . import mail_snippet  # D90: Layer-2 email snippets
 from . import res_config_settings
 
+from . import calendar_event_links
