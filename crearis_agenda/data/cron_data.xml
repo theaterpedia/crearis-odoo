@@ -13,5 +13,20 @@
             <field name="active">True</field>
             <field name="doall">False</field>
         </record>
+
+        <!-- Protocol: the weekly row per company with ms_agenda_api.list_sysevents
+             (sync_protocol.py). Off by default; a company turns it on. DAS Ei: FRI 23:00 UTC
+             = FRI 24:00 Berlin in winter (hei/conventions/fortnight-turnover.md) -->
+        <record id="cron_weekly_turnover" model="ir.cron">
+            <field name="name">Agenda: Weekly Turnover Row</field>
+            <field name="model_id" ref="model_crearis_agenda_sync"/>
+            <field name="state">code</field>
+            <field name="code">model.cron_weekly_turnover()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">weeks</field>
+            <field name="numbercall">-1</field>
+            <field name="active">False</field>
+            <field name="doall">False</field>
+        </record>
     </data>
 </odoo>

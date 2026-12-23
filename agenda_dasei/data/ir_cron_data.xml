@@ -40,5 +40,20 @@ for company in env['res.company'].search([('ms_agenda_configured', '=', True)]):
             <field name="active" eval="False"/>
         </record>
 
+        <!-- Protocol: the daily contacts-only run - new persons into dta + the odoo-sync row
+             with scope=contacts (sync_protocol_dasei.py; hei/conventions/fortnight-turnover.md 5.3 a) -->
+        <record id="ir_cron_contacts_run" model="ir.cron">
+            <field name="name">DASEi: Contacts to dta + Run Row (daily)</field>
+            <field name="model_id" ref="crearis_agenda.model_crearis_agenda_sync"/>
+            <field name="state">code</field>
+            <field name="code">model.cron_contacts_run()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="doall" eval="False"/>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="active" eval="False"/>
+        </record>
+
     </data>
 </odoo>

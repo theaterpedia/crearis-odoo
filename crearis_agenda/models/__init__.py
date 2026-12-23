@@ -4,3 +4,4 @@
 
 from . import res_company
 from . import sync_engine
+from . import sync_protocol

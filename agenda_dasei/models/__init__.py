@@ -15,3 +15,4 @@ from . import sync_registrations
 # TODO: Refactor sync_product to crearis_event_package module
 # from . import sync_product
 from . import sync_contacts_out
+from . import sync_protocol_dasei
